@@ -1,0 +1,10 @@
+{
+  "scout": [
+    {"text": "- src/billing.py\n- src/invoice.py", "credits": 0.1},
+    {"text": "Risks: rounding in billing totals; invoice dates now in UTC.", "credits": 0.1}
+  ],
+  "reviewer": [
+    {"text": "billing.py: totals now round half-even; check cents in refunds.", "credits": 0.4},
+    {"text": "invoice.py: dates switch to UTC; confirm the PDF still shows local time.", "credits": 0.4}
+  ]
+}

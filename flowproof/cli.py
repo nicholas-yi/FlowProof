@@ -155,6 +155,9 @@ def cmd_run(args: argparse.Namespace) -> int:
         outcome = result.outcome
         print(f"outcome: {outcome.status.value}" + (f" ({outcome.reason})" if outcome.reason
                                                     else ""))
+        if result.value is not None:
+            shown = result.value if isinstance(result.value, str) else json.dumps(result.value)
+            print(f"result: {shown}")
         calls = ", ".join(f"{r} {n}" for r, n in sorted(result.calls_by_role.items()))
         print(f"calls: {sum(result.calls_by_role.values())} ({calls}); "
               f"static bound {result.report.calls}; held: {result.bound_held}")
